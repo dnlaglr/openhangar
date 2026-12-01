@@ -7,4 +7,4 @@ minimumReleaseAge: 10080
 engineStrict: true
 
 allowBuilds:
-  '@bufbuild/buf': false
+  "@bufbuild/buf": false
