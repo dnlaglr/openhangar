@@ -70,7 +70,7 @@
       }
     },
     {
-      "includes": ["scripts/**", "e2e/**", "*.config.ts"],
+      "includes": ["scripts/**", "frontend/tests/**", "*.config.ts"],
       "linter": {
         "rules": {
           "suspicious": {
