@@ -1,0 +1,17 @@
+version: v2
+clean: true
+managed:
+  enabled: true
+  override:
+    - file_option: go_package_prefix
+      value: github.com/dnlaglr/openhangar/gen/go
+plugins:
+  - local: [go, tool, -modfile=tools.mod, protoc-gen-go]
+    out: gen/go
+    opt: paths=source_relative
+  - local: [go, tool, -modfile=tools.mod, protoc-gen-connect-go]
+    out: gen/go
+    opt: paths=source_relative
+  - local: protoc-gen-es
+    out: packages/sdk/src/gen
+    opt: target=ts
