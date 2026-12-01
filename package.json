@@ -8,6 +8,10 @@
     "node": ">=26"
   },
   "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:desktop": "node scripts/dev.mjs --desktop",
+    "build:engine": "node scripts/build.mjs engine",
+    "build:desktop": "node scripts/build.mjs desktop",
     "check": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test:unit",
     "format": "pnpm run format:ts && pnpm run format:go && pnpm run format:proto",
     "format:ts": "biome check --write --linter-enabled=false",
@@ -21,7 +25,7 @@
     "lint:pkg": "sherif",
     "lint:fix": "biome check --write && node scripts/run-if.mjs go \"go tool -modfile=tools.mod golangci-lint run --fix\"",
     "typecheck": "tsc --noEmit && pnpm -r run --if-present typecheck",
-    "generate": "node scripts/run-if.mjs proto \"buf generate\" && node scripts/run-if.mjs sql \"go tool -modfile=tools.mod sqlc generate\"",
+    "generate": "node scripts/run-if.mjs proto \"buf generate\" && node scripts/run-if.mjs sql \"go tool -modfile=tools.mod sqlc generate\" && node scripts/run-if.mjs go \"go tool -modfile=tools.mod wails3 generate bindings -ts -i -silent ./cmd/desktop\"",
     "test": "pnpm run test:unit && pnpm run test:e2e",
     "test:unit": "pnpm run test:ts && pnpm run test:go",
     "test:ts": "vitest run",
