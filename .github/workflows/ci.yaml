@@ -54,6 +54,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
+        with:
+          go: "false"
       - name: Compare with base branch
         if: hashFiles('proto/**/*.proto') != ''
         env:
