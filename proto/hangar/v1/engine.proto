@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package hangar.v1;
+
+import "google/protobuf/timestamp.proto";
+
+service EngineService {
+  rpc GetInfo(GetInfoRequest) returns (GetInfoResponse);
+}
+
+message GetInfoRequest {}
+
+message GetInfoResponse {
+  string version = 1;
+  int32 api_version = 2;
+  int32 pid = 3;
+  google.protobuf.Timestamp started_at = 4;
+  string os = 5;
+  string arch = 6;
+}

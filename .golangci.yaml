@@ -4,6 +4,7 @@ linters:
   default: standard
   enable:
     - bodyclose
+    - depguard
     - errorlint
     - exhaustive
     - gocritic
@@ -22,6 +23,16 @@ linters:
     - usestdlibvars
     - usetesting
   settings:
+    depguard:
+      rules:
+        wails:
+          files:
+            - $all
+            - "!**/cmd/desktop/**"
+            - "!**/internal/shell/**"
+          deny:
+            - pkg: github.com/wailsapp/wails
+              desc: only cmd/desktop and internal/shell may import Wails
     exhaustive:
       default-signifies-exhaustive: true
     nolintlint:
