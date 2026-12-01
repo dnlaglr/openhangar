@@ -17,6 +17,8 @@ jobs:
     name: Lint
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      GOFLAGS: -tags=purego
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,6 +32,8 @@ jobs:
     name: Generated code
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      GOFLAGS: -tags=purego
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -70,7 +74,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     env:
-      GOFLAGS: -race
+      GOFLAGS: ${{ matrix.os == 'ubuntu-latest' && '-race -tags=purego' || '-race' }}
       GOTESTSUM_FORMAT: github-actions
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
