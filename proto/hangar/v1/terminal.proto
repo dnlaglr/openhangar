@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package hangar.v1;
+
+service TerminalService {
+  rpc Open(OpenRequest) returns (OpenResponse);
+}
+
+message OpenRequest {}
+
+message OpenResponse {
+  string terminal_id = 1;
+  string ticket = 2;
+  string path = 3;
+}

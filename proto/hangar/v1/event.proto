@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package hangar.v1;
+
+import "google/protobuf/timestamp.proto";
+
+service EventService {
+  rpc Subscribe(SubscribeRequest) returns (stream SubscribeResponse);
+}
+
+message SubscribeRequest {
+  int64 cursor = 1;
+}
+
+message SubscribeResponse {
+  Event event = 1;
+}
+
+message Event {
+  int64 seq = 1;
+  google.protobuf.Timestamp at = 2;
+  oneof payload {
+    Hello hello = 10;
+    Heartbeat heartbeat = 15;
+  }
+}
+
+message Hello {
+  string subscription_id = 1;
+}
+
+message Heartbeat {}
