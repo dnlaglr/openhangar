@@ -22,6 +22,52 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type EntityKind int32
+
+const (
+	EntityKind_ENTITY_KIND_UNSPECIFIED EntityKind = 0
+	EntityKind_ENTITY_KIND_PROJECT     EntityKind = 1
+)
+
+// Enum value maps for EntityKind.
+var (
+	EntityKind_name = map[int32]string{
+		0: "ENTITY_KIND_UNSPECIFIED",
+		1: "ENTITY_KIND_PROJECT",
+	}
+	EntityKind_value = map[string]int32{
+		"ENTITY_KIND_UNSPECIFIED": 0,
+		"ENTITY_KIND_PROJECT":     1,
+	}
+)
+
+func (x EntityKind) Enum() *EntityKind {
+	p := new(EntityKind)
+	*p = x
+	return p
+}
+
+func (x EntityKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (EntityKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_hangar_v1_event_proto_enumTypes[0].Descriptor()
+}
+
+func (EntityKind) Type() protoreflect.EnumType {
+	return &file_hangar_v1_event_proto_enumTypes[0]
+}
+
+func (x EntityKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use EntityKind.Descriptor instead.
+func (EntityKind) EnumDescriptor() ([]byte, []int) {
+	return file_hangar_v1_event_proto_rawDescGZIP(), []int{0}
+}
+
 type SubscribeRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Cursor        int64                  `protobuf:"varint,1,opt,name=cursor,proto3" json:"cursor,omitempty"`
@@ -117,6 +163,9 @@ type Event struct {
 	// Types that are valid to be assigned to Payload:
 	//
 	//	*Event_Hello
+	//	*Event_Upserted
+	//	*Event_Removed
+	//	*Event_Reset_
 	//	*Event_Heartbeat
 	Payload       isEvent_Payload `protobuf_oneof:"payload"`
 	unknownFields protoimpl.UnknownFields
@@ -183,6 +232,33 @@ func (x *Event) GetHello() *Hello {
 	return nil
 }
 
+func (x *Event) GetUpserted() *EntityUpserted {
+	if x != nil {
+		if x, ok := x.Payload.(*Event_Upserted); ok {
+			return x.Upserted
+		}
+	}
+	return nil
+}
+
+func (x *Event) GetRemoved() *EntityRemoved {
+	if x != nil {
+		if x, ok := x.Payload.(*Event_Removed); ok {
+			return x.Removed
+		}
+	}
+	return nil
+}
+
+func (x *Event) GetReset_() *Reset {
+	if x != nil {
+		if x, ok := x.Payload.(*Event_Reset_); ok {
+			return x.Reset_
+		}
+	}
+	return nil
+}
+
 func (x *Event) GetHeartbeat() *Heartbeat {
 	if x != nil {
 		if x, ok := x.Payload.(*Event_Heartbeat); ok {
@@ -200,17 +276,36 @@ type Event_Hello struct {
 	Hello *Hello `protobuf:"bytes,10,opt,name=hello,proto3,oneof"`
 }
 
+type Event_Upserted struct {
+	Upserted *EntityUpserted `protobuf:"bytes,11,opt,name=upserted,proto3,oneof"`
+}
+
+type Event_Removed struct {
+	Removed *EntityRemoved `protobuf:"bytes,12,opt,name=removed,proto3,oneof"`
+}
+
+type Event_Reset_ struct {
+	Reset_ *Reset `protobuf:"bytes,14,opt,name=reset,proto3,oneof"`
+}
+
 type Event_Heartbeat struct {
 	Heartbeat *Heartbeat `protobuf:"bytes,15,opt,name=heartbeat,proto3,oneof"`
 }
 
 func (*Event_Hello) isEvent_Payload() {}
 
+func (*Event_Upserted) isEvent_Payload() {}
+
+func (*Event_Removed) isEvent_Payload() {}
+
+func (*Event_Reset_) isEvent_Payload() {}
+
 func (*Event_Heartbeat) isEvent_Payload() {}
 
 type Hello struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	SubscriptionId string                 `protobuf:"bytes,1,opt,name=subscription_id,json=subscriptionId,proto3" json:"subscription_id,omitempty"`
+	HeadSeq        int64                  `protobuf:"varint,2,opt,name=head_seq,json=headSeq,proto3" json:"head_seq,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -252,6 +347,13 @@ func (x *Hello) GetSubscriptionId() string {
 	return ""
 }
 
+func (x *Hello) GetHeadSeq() int64 {
+	if x != nil {
+		return x.HeadSeq
+	}
+	return 0
+}
+
 type Heartbeat struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -288,25 +390,194 @@ func (*Heartbeat) Descriptor() ([]byte, []int) {
 	return file_hangar_v1_event_proto_rawDescGZIP(), []int{4}
 }
 
+type EntityUpserted struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Entity:
+	//
+	//	*EntityUpserted_Project
+	Entity        isEntityUpserted_Entity `protobuf_oneof:"entity"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EntityUpserted) Reset() {
+	*x = EntityUpserted{}
+	mi := &file_hangar_v1_event_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EntityUpserted) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EntityUpserted) ProtoMessage() {}
+
+func (x *EntityUpserted) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_event_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EntityUpserted.ProtoReflect.Descriptor instead.
+func (*EntityUpserted) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_event_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *EntityUpserted) GetEntity() isEntityUpserted_Entity {
+	if x != nil {
+		return x.Entity
+	}
+	return nil
+}
+
+func (x *EntityUpserted) GetProject() *Project {
+	if x != nil {
+		if x, ok := x.Entity.(*EntityUpserted_Project); ok {
+			return x.Project
+		}
+	}
+	return nil
+}
+
+type isEntityUpserted_Entity interface {
+	isEntityUpserted_Entity()
+}
+
+type EntityUpserted_Project struct {
+	Project *Project `protobuf:"bytes,1,opt,name=project,proto3,oneof"`
+}
+
+func (*EntityUpserted_Project) isEntityUpserted_Entity() {}
+
+type EntityRemoved struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Kind          EntityKind             `protobuf:"varint,1,opt,name=kind,proto3,enum=hangar.v1.EntityKind" json:"kind,omitempty"`
+	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EntityRemoved) Reset() {
+	*x = EntityRemoved{}
+	mi := &file_hangar_v1_event_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EntityRemoved) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EntityRemoved) ProtoMessage() {}
+
+func (x *EntityRemoved) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_event_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EntityRemoved.ProtoReflect.Descriptor instead.
+func (*EntityRemoved) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_event_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *EntityRemoved) GetKind() EntityKind {
+	if x != nil {
+		return x.Kind
+	}
+	return EntityKind_ENTITY_KIND_UNSPECIFIED
+}
+
+func (x *EntityRemoved) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type Reset struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Reset) Reset() {
+	*x = Reset{}
+	mi := &file_hangar_v1_event_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Reset) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Reset) ProtoMessage() {}
+
+func (x *Reset) ProtoReflect() protoreflect.Message {
+	mi := &file_hangar_v1_event_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Reset.ProtoReflect.Descriptor instead.
+func (*Reset) Descriptor() ([]byte, []int) {
+	return file_hangar_v1_event_proto_rawDescGZIP(), []int{7}
+}
+
 var File_hangar_v1_event_proto protoreflect.FileDescriptor
 
 const file_hangar_v1_event_proto_rawDesc = "" +
 	"\n" +
-	"\x15hangar/v1/event.proto\x12\thangar.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"*\n" +
+	"\x15hangar/v1/event.proto\x12\thangar.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x17hangar/v1/project.proto\"*\n" +
 	"\x10SubscribeRequest\x12\x16\n" +
 	"\x06cursor\x18\x01 \x01(\x03R\x06cursor\";\n" +
 	"\x11SubscribeResponse\x12&\n" +
-	"\x05event\x18\x01 \x01(\v2\x10.hangar.v1.EventR\x05event\"\xb0\x01\n" +
+	"\x05event\x18\x01 \x01(\v2\x10.hangar.v1.EventR\x05event\"\xc9\x02\n" +
 	"\x05Event\x12\x10\n" +
 	"\x03seq\x18\x01 \x01(\x03R\x03seq\x12*\n" +
 	"\x02at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x02at\x12(\n" +
 	"\x05hello\x18\n" +
-	" \x01(\v2\x10.hangar.v1.HelloH\x00R\x05hello\x124\n" +
+	" \x01(\v2\x10.hangar.v1.HelloH\x00R\x05hello\x127\n" +
+	"\bupserted\x18\v \x01(\v2\x19.hangar.v1.EntityUpsertedH\x00R\bupserted\x124\n" +
+	"\aremoved\x18\f \x01(\v2\x18.hangar.v1.EntityRemovedH\x00R\aremoved\x12(\n" +
+	"\x05reset\x18\x0e \x01(\v2\x10.hangar.v1.ResetH\x00R\x05reset\x124\n" +
 	"\theartbeat\x18\x0f \x01(\v2\x14.hangar.v1.HeartbeatH\x00R\theartbeatB\t\n" +
-	"\apayload\"0\n" +
+	"\apayload\"K\n" +
 	"\x05Hello\x12'\n" +
-	"\x0fsubscription_id\x18\x01 \x01(\tR\x0esubscriptionId\"\v\n" +
-	"\tHeartbeat2X\n" +
+	"\x0fsubscription_id\x18\x01 \x01(\tR\x0esubscriptionId\x12\x19\n" +
+	"\bhead_seq\x18\x02 \x01(\x03R\aheadSeq\"\v\n" +
+	"\tHeartbeat\"J\n" +
+	"\x0eEntityUpserted\x12.\n" +
+	"\aproject\x18\x01 \x01(\v2\x12.hangar.v1.ProjectH\x00R\aprojectB\b\n" +
+	"\x06entity\"J\n" +
+	"\rEntityRemoved\x12)\n" +
+	"\x04kind\x18\x01 \x01(\x0e2\x15.hangar.v1.EntityKindR\x04kind\x12\x0e\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\"\a\n" +
+	"\x05Reset*B\n" +
+	"\n" +
+	"EntityKind\x12\x1b\n" +
+	"\x17ENTITY_KIND_UNSPECIFIED\x10\x00\x12\x17\n" +
+	"\x13ENTITY_KIND_PROJECT\x10\x012X\n" +
 	"\fEventService\x12H\n" +
 	"\tSubscribe\x12\x1b.hangar.v1.SubscribeRequest\x1a\x1c.hangar.v1.SubscribeResponse0\x01B\x99\x01\n" +
 	"\rcom.hangar.v1B\n" +
@@ -325,27 +596,38 @@ func file_hangar_v1_event_proto_rawDescGZIP() []byte {
 	return file_hangar_v1_event_proto_rawDescData
 }
 
-var file_hangar_v1_event_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_hangar_v1_event_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_hangar_v1_event_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_hangar_v1_event_proto_goTypes = []any{
-	(*SubscribeRequest)(nil),      // 0: hangar.v1.SubscribeRequest
-	(*SubscribeResponse)(nil),     // 1: hangar.v1.SubscribeResponse
-	(*Event)(nil),                 // 2: hangar.v1.Event
-	(*Hello)(nil),                 // 3: hangar.v1.Hello
-	(*Heartbeat)(nil),             // 4: hangar.v1.Heartbeat
-	(*timestamppb.Timestamp)(nil), // 5: google.protobuf.Timestamp
+	(EntityKind)(0),               // 0: hangar.v1.EntityKind
+	(*SubscribeRequest)(nil),      // 1: hangar.v1.SubscribeRequest
+	(*SubscribeResponse)(nil),     // 2: hangar.v1.SubscribeResponse
+	(*Event)(nil),                 // 3: hangar.v1.Event
+	(*Hello)(nil),                 // 4: hangar.v1.Hello
+	(*Heartbeat)(nil),             // 5: hangar.v1.Heartbeat
+	(*EntityUpserted)(nil),        // 6: hangar.v1.EntityUpserted
+	(*EntityRemoved)(nil),         // 7: hangar.v1.EntityRemoved
+	(*Reset)(nil),                 // 8: hangar.v1.Reset
+	(*timestamppb.Timestamp)(nil), // 9: google.protobuf.Timestamp
+	(*Project)(nil),               // 10: hangar.v1.Project
 }
 var file_hangar_v1_event_proto_depIdxs = []int32{
-	2, // 0: hangar.v1.SubscribeResponse.event:type_name -> hangar.v1.Event
-	5, // 1: hangar.v1.Event.at:type_name -> google.protobuf.Timestamp
-	3, // 2: hangar.v1.Event.hello:type_name -> hangar.v1.Hello
-	4, // 3: hangar.v1.Event.heartbeat:type_name -> hangar.v1.Heartbeat
-	0, // 4: hangar.v1.EventService.Subscribe:input_type -> hangar.v1.SubscribeRequest
-	1, // 5: hangar.v1.EventService.Subscribe:output_type -> hangar.v1.SubscribeResponse
-	5, // [5:6] is the sub-list for method output_type
-	4, // [4:5] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	3,  // 0: hangar.v1.SubscribeResponse.event:type_name -> hangar.v1.Event
+	9,  // 1: hangar.v1.Event.at:type_name -> google.protobuf.Timestamp
+	4,  // 2: hangar.v1.Event.hello:type_name -> hangar.v1.Hello
+	6,  // 3: hangar.v1.Event.upserted:type_name -> hangar.v1.EntityUpserted
+	7,  // 4: hangar.v1.Event.removed:type_name -> hangar.v1.EntityRemoved
+	8,  // 5: hangar.v1.Event.reset:type_name -> hangar.v1.Reset
+	5,  // 6: hangar.v1.Event.heartbeat:type_name -> hangar.v1.Heartbeat
+	10, // 7: hangar.v1.EntityUpserted.project:type_name -> hangar.v1.Project
+	0,  // 8: hangar.v1.EntityRemoved.kind:type_name -> hangar.v1.EntityKind
+	1,  // 9: hangar.v1.EventService.Subscribe:input_type -> hangar.v1.SubscribeRequest
+	2,  // 10: hangar.v1.EventService.Subscribe:output_type -> hangar.v1.SubscribeResponse
+	10, // [10:11] is the sub-list for method output_type
+	9,  // [9:10] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_hangar_v1_event_proto_init() }
@@ -353,22 +635,30 @@ func file_hangar_v1_event_proto_init() {
 	if File_hangar_v1_event_proto != nil {
 		return
 	}
+	file_hangar_v1_project_proto_init()
 	file_hangar_v1_event_proto_msgTypes[2].OneofWrappers = []any{
 		(*Event_Hello)(nil),
+		(*Event_Upserted)(nil),
+		(*Event_Removed)(nil),
+		(*Event_Reset_)(nil),
 		(*Event_Heartbeat)(nil),
+	}
+	file_hangar_v1_event_proto_msgTypes[5].OneofWrappers = []any{
+		(*EntityUpserted_Project)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_hangar_v1_event_proto_rawDesc), len(file_hangar_v1_event_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   5,
+			NumEnums:      1,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_hangar_v1_event_proto_goTypes,
 		DependencyIndexes: file_hangar_v1_event_proto_depIdxs,
+		EnumInfos:         file_hangar_v1_event_proto_enumTypes,
 		MessageInfos:      file_hangar_v1_event_proto_msgTypes,
 	}.Build()
 	File_hangar_v1_event_proto = out.File
