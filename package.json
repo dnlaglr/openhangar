@@ -1,0 +1,45 @@
+{
+  "name": "openhangar",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "check": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test:unit",
+    "format": "pnpm run format:ts && pnpm run format:go && pnpm run format:proto",
+    "format:ts": "biome check --write --linter-enabled=false",
+    "format:go": "node scripts/run-if.mjs go \"go tool -modfile=tools.mod golangci-lint fmt\"",
+    "format:proto": "node scripts/run-if.mjs proto \"buf format --write\"",
+    "format:check": "biome check --linter-enabled=false && node scripts/run-if.mjs go \"go tool -modfile=tools.mod golangci-lint fmt --diff\" && node scripts/run-if.mjs proto \"buf format --diff --exit-code\"",
+    "lint": "pnpm run lint:ts && pnpm run lint:go && pnpm run lint:proto && pnpm run lint:pkg",
+    "lint:ts": "biome lint",
+    "lint:go": "node scripts/run-if.mjs go \"go mod tidy -diff && go tool -modfile=tools.mod golangci-lint run\"",
+    "lint:proto": "node scripts/run-if.mjs proto \"buf lint\"",
+    "lint:pkg": "sherif",
+    "lint:fix": "biome check --write && node scripts/run-if.mjs go \"go tool -modfile=tools.mod golangci-lint run --fix\"",
+    "typecheck": "tsc --noEmit && pnpm -r run --if-present typecheck",
+    "generate": "node scripts/run-if.mjs proto \"buf generate\" && node scripts/run-if.mjs sql \"go tool -modfile=tools.mod sqlc generate\"",
+    "test": "pnpm run test:unit && pnpm run test:e2e",
+    "test:unit": "pnpm run test:ts && pnpm run test:go",
+    "test:ts": "vitest run",
+    "test:go": "node scripts/run-if.mjs go \"go tool -modfile=tools.mod gotestsum -- ./...\"",
+    "test:e2e": "playwright test --pass-with-no-tests",
+    "test:watch": "vitest",
+    "browsers:install": "playwright install chromium webkit"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.0",
+    "@bufbuild/buf": "^1.75.0",
+    "@bufbuild/protoc-gen-es": "^2.17.0",
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^26.0.0",
+    "@vitest/browser-playwright": "^5.1.0",
+    "playwright": "^1.65.0",
+    "sherif": "^1.13.0",
+    "typescript": "^7.0.0",
+    "vitest": "^5.1.0"
+  }
+}

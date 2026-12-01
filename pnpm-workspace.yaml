@@ -1,0 +1,10 @@
+packages:
+  - frontend
+  - packages/*
+
+minimumReleaseAge: 10080
+
+engineStrict: true
+
+allowBuilds:
+  "@bufbuild/buf": false

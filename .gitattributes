@@ -1,1 +1,8 @@
 * text=auto eol=lf
+
+gen/** linguist-generated
+packages/sdk/src/gen/** linguist-generated
+frontend/bindings/** linguist-generated
+internal/store/db/** linguist-generated
+pnpm-lock.yaml linguist-generated
+*.sum linguist-generated

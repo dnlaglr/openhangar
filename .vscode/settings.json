@@ -1,0 +1,37 @@
+{
+  "editor.formatOnSave": true,
+  "editor.rulers": [120],
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "files.readonlyInclude": {
+    "**/gen/**": true,
+    "frontend/bindings/**": true
+  },
+  "search.exclude": {
+    "**/gen": true,
+    "pnpm-lock.yaml": true,
+    "*.sum": true
+  },
+  "biome.enabled": true,
+  "biome.requireConfiguration": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.biome": "explicit",
+    "source.organizeImports.biome": "explicit"
+  },
+  "[javascript]": { "editor.defaultFormatter": "biomejs.biome" },
+  "[javascriptreact]": { "editor.defaultFormatter": "biomejs.biome" },
+  "[typescript]": { "editor.defaultFormatter": "biomejs.biome" },
+  "[typescriptreact]": { "editor.defaultFormatter": "biomejs.biome" },
+  "[json]": { "editor.defaultFormatter": "biomejs.biome" },
+  "[jsonc]": { "editor.defaultFormatter": "biomejs.biome" },
+  "[css]": { "editor.defaultFormatter": "biomejs.biome" },
+  "[go]": { "editor.defaultFormatter": "golang.go" },
+  "[proto]": { "editor.defaultFormatter": "bufbuild.vscode-buf" },
+  "go.lintOnSave": "off",
+  "gopls": {
+    "formatting.gofumpt": true,
+    "formatting.local": "github.com/dnlaglr/openhangar",
+    "ui.diagnostic.staticcheck": true
+  }
+}

@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+
+# Build Output
+bin/
+dist/
+*.tsbuildinfo
+.vite/
+
+# Test Output
+coverage/
+*.coverprofile
+test-results/
+playwright-report/
+blob-report/
+__screenshots__/
+
+# Go
+*.exe
+*.test
+go.work
+go.work.sum
+
+# Local Runtime State
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+tmp/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,14 @@
+{
+  "recommendations": [
+    "biomejs.biome",
+    "golang.go",
+    "bufbuild.vscode-buf",
+    "vitest.explorer",
+    "ms-playwright.playwright",
+    "editorconfig.editorconfig",
+    "bradlc.vscode-tailwindcss",
+    "github.vscode-github-actions",
+    "redhat.vscode-yaml"
+  ],
+  "unwantedRecommendations": ["esbenp.prettier-vscode", "dbaeumer.vscode-eslint"]
+}
