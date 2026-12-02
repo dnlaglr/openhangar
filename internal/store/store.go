@@ -109,6 +109,10 @@ func (s *Store) Close() error {
 	return errors.Join(s.reader.Close(), s.writer.Close())
 }
 
+func (s *Store) Read() *db.Queries {
+	return s.read
+}
+
 func (s *Store) MachineID() string {
 	return s.machineID
 }

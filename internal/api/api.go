@@ -14,6 +14,7 @@ import (
 	"github.com/dnlaglr/openhangar/gen/go/hangar/v1/hangarv1connect"
 	"github.com/dnlaglr/openhangar/internal/pty"
 	"github.com/dnlaglr/openhangar/internal/store"
+	"github.com/dnlaglr/openhangar/internal/workspace"
 )
 
 type Config struct {
@@ -25,6 +26,7 @@ type Config struct {
 	Heartbeat    time.Duration
 	Terminals    *pty.Service
 	Store        *store.Store
+	Projects     *workspace.Projects
 }
 
 type server struct {
@@ -38,6 +40,7 @@ func Handler(cfg Config) http.Handler {
 	rpc := http.NewServeMux()
 	rpc.Handle(hangarv1connect.NewEngineServiceHandler(s))
 	rpc.Handle(hangarv1connect.NewEventServiceHandler(s))
+	rpc.Handle(hangarv1connect.NewProjectServiceHandler(s))
 	rpc.Handle(hangarv1connect.NewTerminalServiceHandler(s))
 
 	mux := http.NewServeMux()

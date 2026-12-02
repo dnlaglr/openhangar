@@ -15,6 +15,7 @@ import (
 	"github.com/dnlaglr/openhangar/internal/api"
 	"github.com/dnlaglr/openhangar/internal/pty"
 	"github.com/dnlaglr/openhangar/internal/store"
+	"github.com/dnlaglr/openhangar/internal/workspace"
 )
 
 const APIVersion = 1
@@ -57,6 +58,7 @@ func Run(ctx context.Context, cfg Config) error {
 			Heartbeat:    cfg.Heartbeat,
 			Terminals:    pty.NewService(),
 			Store:        st,
+			Projects:     workspace.NewProjects(st),
 		}),
 		ReadHeaderTimeout: 10 * time.Second,
 		BaseContext:       func(net.Listener) context.Context { return ctx },
