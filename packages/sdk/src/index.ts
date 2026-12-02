@@ -4,12 +4,15 @@ import { EngineService } from "./gen/hangar/v1/engine_pb";
 import { EventService } from "./gen/hangar/v1/event_pb";
 import { ProjectService } from "./gen/hangar/v1/project_pb";
 import { TerminalService } from "./gen/hangar/v1/terminal_pb";
+import { WorkspaceService } from "./gen/hangar/v1/workspace_pb";
 
+export { Code, ConnectError } from "@connectrpc/connect";
 export * from "./entities";
 export * from "./gen/hangar/v1/engine_pb";
 export * from "./gen/hangar/v1/event_pb";
 export * from "./gen/hangar/v1/project_pb";
 export * from "./gen/hangar/v1/terminal_pb";
+export * from "./gen/hangar/v1/workspace_pb";
 
 export interface EngineConnection {
   url: string;
@@ -31,6 +34,7 @@ export function createEngineClient({ url, token }: EngineConnection) {
     engine: createClient(EngineService, transport),
     events: createClient(EventService, transport),
     projects: createClient(ProjectService, transport),
+    workspaces: createClient(WorkspaceService, transport),
     terminals,
     async openTerminal(): Promise<WebSocket> {
       const { path, ticket } = await terminals.open({});

@@ -2,6 +2,7 @@ import { resolve } from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
 const dataDir = resolve("tmp/e2e");
+const workspaceRoot = resolve("tmp/e2e-ws");
 const baseURL = "http://localhost:5174";
 
 export default defineConfig({
@@ -19,7 +20,7 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: `go run ./cmd/hangar engine --data-dir "${dataDir}" --allow-origin ${baseURL} --heartbeat 1s`,
+      command: `go run ./cmd/hangar engine --data-dir "${dataDir}" --workspace-root "${workspaceRoot}" --allow-origin ${baseURL} --heartbeat 1s`,
       wait: { stderr: /engine listening/ },
       stderr: "pipe",
       timeout: 120_000,
