@@ -27,6 +27,7 @@ type Config struct {
 	Terminals    *pty.Service
 	Store        *store.Store
 	Projects     *workspace.Projects
+	Workspaces   *workspace.Workspaces
 }
 
 type server struct {
@@ -41,6 +42,7 @@ func Handler(cfg Config) http.Handler {
 	rpc.Handle(hangarv1connect.NewEngineServiceHandler(s))
 	rpc.Handle(hangarv1connect.NewEventServiceHandler(s))
 	rpc.Handle(hangarv1connect.NewProjectServiceHandler(s))
+	rpc.Handle(hangarv1connect.NewWorkspaceServiceHandler(s))
 	rpc.Handle(hangarv1connect.NewTerminalServiceHandler(s))
 
 	mux := http.NewServeMux()
