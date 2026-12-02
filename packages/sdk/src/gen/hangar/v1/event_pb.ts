@@ -2,17 +2,19 @@
 // @generated from file hangar/v1/event.proto (package hangar.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
+import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
+import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
+import type { Project } from "./project_pb";
+import { file_hangar_v1_project } from "./project_pb";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file hangar/v1/event.proto.
  */
 export const file_hangar_v1_event: GenFile = /*@__PURE__*/
-  fileDesc("ChVoYW5nYXIvdjEvZXZlbnQucHJvdG8SCWhhbmdhci52MSIiChBTdWJzY3JpYmVSZXF1ZXN0Eg4KBmN1cnNvchgBIAEoAyI0ChFTdWJzY3JpYmVSZXNwb25zZRIfCgVldmVudBgBIAEoCzIQLmhhbmdhci52MS5FdmVudCKVAQoFRXZlbnQSCwoDc2VxGAEgASgDEiYKAmF0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIhCgVoZWxsbxgKIAEoCzIQLmhhbmdhci52MS5IZWxsb0gAEikKCWhlYXJ0YmVhdBgPIAEoCzIULmhhbmdhci52MS5IZWFydGJlYXRIAEIJCgdwYXlsb2FkIiAKBUhlbGxvEhcKD3N1YnNjcmlwdGlvbl9pZBgBIAEoCSILCglIZWFydGJlYXQyWAoMRXZlbnRTZXJ2aWNlEkgKCVN1YnNjcmliZRIbLmhhbmdhci52MS5TdWJzY3JpYmVSZXF1ZXN0GhwuaGFuZ2FyLnYxLlN1YnNjcmliZVJlc3BvbnNlMAFCmQEKDWNvbS5oYW5nYXIudjFCCkV2ZW50UHJvdG9QAVo3Z2l0aHViLmNvbS9kbmxhZ2xyL29wZW5oYW5nYXIvZ2VuL2dvL2hhbmdhci92MTtoYW5nYXJ2MaICA0hYWKoCCUhhbmdhci5WMcoCCUhhbmdhclxWMeICFUhhbmdhclxWMVxHUEJNZXRhZGF0YeoCCkhhbmdhcjo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
+  fileDesc("ChVoYW5nYXIvdjEvZXZlbnQucHJvdG8SCWhhbmdhci52MSIiChBTdWJzY3JpYmVSZXF1ZXN0Eg4KBmN1cnNvchgBIAEoAyI0ChFTdWJzY3JpYmVSZXNwb25zZRIfCgVldmVudBgBIAEoCzIQLmhhbmdhci52MS5FdmVudCKWAgoFRXZlbnQSCwoDc2VxGAEgASgDEiYKAmF0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIhCgVoZWxsbxgKIAEoCzIQLmhhbmdhci52MS5IZWxsb0gAEi0KCHVwc2VydGVkGAsgASgLMhkuaGFuZ2FyLnYxLkVudGl0eVVwc2VydGVkSAASKwoHcmVtb3ZlZBgMIAEoCzIYLmhhbmdhci52MS5FbnRpdHlSZW1vdmVkSAASIwoGcmVzeW5jGA4gASgLMhEuaGFuZ2FyLnYxLlJlc3luY0gAEikKCWhlYXJ0YmVhdBgPIAEoCzIULmhhbmdhci52MS5IZWFydGJlYXRIAEIJCgdwYXlsb2FkIjIKBUhlbGxvEhcKD3N1YnNjcmlwdGlvbl9pZBgBIAEoCRIQCghoZWFkX3NlcRgCIAEoAyILCglIZWFydGJlYXQiQQoORW50aXR5VXBzZXJ0ZWQSJQoHcHJvamVjdBgBIAEoCzISLmhhbmdhci52MS5Qcm9qZWN0SABCCAoGZW50aXR5IkAKDUVudGl0eVJlbW92ZWQSIwoEa2luZBgBIAEoDjIVLmhhbmdhci52MS5FbnRpdHlLaW5kEgoKAmlkGAIgASgJIggKBlJlc3luYypCCgpFbnRpdHlLaW5kEhsKF0VOVElUWV9LSU5EX1VOU1BFQ0lGSUVEEAASFwoTRU5USVRZX0tJTkRfUFJPSkVDVBABMlgKDEV2ZW50U2VydmljZRJICglTdWJzY3JpYmUSGy5oYW5nYXIudjEuU3Vic2NyaWJlUmVxdWVzdBocLmhhbmdhci52MS5TdWJzY3JpYmVSZXNwb25zZTABQpkBCg1jb20uaGFuZ2FyLnYxQgpFdmVudFByb3RvUAFaN2dpdGh1Yi5jb20vZG5sYWdsci9vcGVuaGFuZ2FyL2dlbi9nby9oYW5nYXIvdjE7aGFuZ2FydjGiAgNIWFiqAglIYW5nYXIuVjHKAglIYW5nYXJcVjHiAhVIYW5nYXJcVjFcR1BCTWV0YWRhdGHqAgpIYW5nYXI6OlYxYgZwcm90bzM", [file_google_protobuf_timestamp, file_hangar_v1_project]);
 
 /**
  * @generated from message hangar.v1.SubscribeRequest
@@ -73,6 +75,24 @@ export type Event = Message<"hangar.v1.Event"> & {
     case: "hello";
   } | {
     /**
+     * @generated from field: hangar.v1.EntityUpserted upserted = 11;
+     */
+    value: EntityUpserted;
+    case: "upserted";
+  } | {
+    /**
+     * @generated from field: hangar.v1.EntityRemoved removed = 12;
+     */
+    value: EntityRemoved;
+    case: "removed";
+  } | {
+    /**
+     * @generated from field: hangar.v1.Resync resync = 14;
+     */
+    value: Resync;
+    case: "resync";
+  } | {
+    /**
      * @generated from field: hangar.v1.Heartbeat heartbeat = 15;
      */
     value: Heartbeat;
@@ -95,6 +115,11 @@ export type Hello = Message<"hangar.v1.Hello"> & {
    * @generated from field: string subscription_id = 1;
    */
   subscriptionId: string;
+
+  /**
+   * @generated from field: int64 head_seq = 2;
+   */
+  headSeq: bigint;
 };
 
 /**
@@ -116,6 +141,85 @@ export type Heartbeat = Message<"hangar.v1.Heartbeat"> & {
  */
 export const HeartbeatSchema: GenMessage<Heartbeat> = /*@__PURE__*/
   messageDesc(file_hangar_v1_event, 4);
+
+/**
+ * @generated from message hangar.v1.EntityUpserted
+ */
+export type EntityUpserted = Message<"hangar.v1.EntityUpserted"> & {
+  /**
+   * @generated from oneof hangar.v1.EntityUpserted.entity
+   */
+  entity: {
+    /**
+     * @generated from field: hangar.v1.Project project = 1;
+     */
+    value: Project;
+    case: "project";
+  } | { case: undefined; value?: undefined };
+};
+
+/**
+ * Describes the message hangar.v1.EntityUpserted.
+ * Use `create(EntityUpsertedSchema)` to create a new message.
+ */
+export const EntityUpsertedSchema: GenMessage<EntityUpserted> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_event, 5);
+
+/**
+ * @generated from message hangar.v1.EntityRemoved
+ */
+export type EntityRemoved = Message<"hangar.v1.EntityRemoved"> & {
+  /**
+   * @generated from field: hangar.v1.EntityKind kind = 1;
+   */
+  kind: EntityKind;
+
+  /**
+   * @generated from field: string id = 2;
+   */
+  id: string;
+};
+
+/**
+ * Describes the message hangar.v1.EntityRemoved.
+ * Use `create(EntityRemovedSchema)` to create a new message.
+ */
+export const EntityRemovedSchema: GenMessage<EntityRemoved> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_event, 6);
+
+/**
+ * @generated from message hangar.v1.Resync
+ */
+export type Resync = Message<"hangar.v1.Resync"> & {
+};
+
+/**
+ * Describes the message hangar.v1.Resync.
+ * Use `create(ResyncSchema)` to create a new message.
+ */
+export const ResyncSchema: GenMessage<Resync> = /*@__PURE__*/
+  messageDesc(file_hangar_v1_event, 7);
+
+/**
+ * @generated from enum hangar.v1.EntityKind
+ */
+export enum EntityKind {
+  /**
+   * @generated from enum value: ENTITY_KIND_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: ENTITY_KIND_PROJECT = 1;
+   */
+  PROJECT = 1,
+}
+
+/**
+ * Describes the enum hangar.v1.EntityKind.
+ */
+export const EntityKindSchema: GenEnum<EntityKind> = /*@__PURE__*/
+  enumDesc(file_hangar_v1_event, 0);
 
 /**
  * @generated from service hangar.v1.EventService

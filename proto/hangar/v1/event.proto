@@ -3,6 +3,7 @@ syntax = "proto3";
 package hangar.v1;
 
 import "google/protobuf/timestamp.proto";
+import "hangar/v1/project.proto";
 
 service EventService {
   rpc Subscribe(SubscribeRequest) returns (stream SubscribeResponse);
@@ -21,12 +22,34 @@ message Event {
   google.protobuf.Timestamp at = 2;
   oneof payload {
     Hello hello = 10;
+    EntityUpserted upserted = 11;
+    EntityRemoved removed = 12;
+    Resync resync = 14;
     Heartbeat heartbeat = 15;
   }
 }
 
 message Hello {
   string subscription_id = 1;
+  int64 head_seq = 2;
 }
 
 message Heartbeat {}
+
+enum EntityKind {
+  ENTITY_KIND_UNSPECIFIED = 0;
+  ENTITY_KIND_PROJECT = 1;
+}
+
+message EntityUpserted {
+  oneof entity {
+    Project project = 1;
+  }
+}
+
+message EntityRemoved {
+  EntityKind kind = 1;
+  string id = 2;
+}
+
+message Resync {}

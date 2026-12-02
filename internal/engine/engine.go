@@ -14,6 +14,8 @@ import (
 
 	"github.com/dnlaglr/openhangar/internal/api"
 	"github.com/dnlaglr/openhangar/internal/pty"
+	"github.com/dnlaglr/openhangar/internal/store"
+	"github.com/dnlaglr/openhangar/internal/workspace"
 )
 
 const APIVersion = 1
@@ -33,6 +35,12 @@ func Run(ctx context.Context, cfg Config) error {
 	}
 	defer lock.Close()
 
+	st, err := store.Open(ctx, filepath.Join(cfg.DataDir, "hangar.db"))
+	if err != nil {
+		return err
+	}
+	defer st.Close()
+
 	ln, err := (&net.ListenConfig{}).Listen(ctx, "tcp", "127.0.0.1:0")
 	if err != nil {
 		return err
@@ -49,6 +57,8 @@ func Run(ctx context.Context, cfg Config) error {
 			APIVersion:   APIVersion,
 			Heartbeat:    cfg.Heartbeat,
 			Terminals:    pty.NewService(),
+			Store:        st,
+			Projects:     workspace.NewProjects(st),
 		}),
 		ReadHeaderTimeout: 10 * time.Second,
 		BaseContext:       func(net.Listener) context.Context { return ctx },
