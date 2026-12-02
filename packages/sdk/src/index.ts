@@ -2,10 +2,13 @@ import { createClient, type Interceptor } from "@connectrpc/connect";
 import { createConnectTransport } from "@connectrpc/connect-web";
 import { EngineService } from "./gen/hangar/v1/engine_pb";
 import { EventService } from "./gen/hangar/v1/event_pb";
+import { ProjectService } from "./gen/hangar/v1/project_pb";
 import { TerminalService } from "./gen/hangar/v1/terminal_pb";
 
+export * from "./entities";
 export * from "./gen/hangar/v1/engine_pb";
 export * from "./gen/hangar/v1/event_pb";
+export * from "./gen/hangar/v1/project_pb";
 export * from "./gen/hangar/v1/terminal_pb";
 
 export interface EngineConnection {
@@ -27,6 +30,7 @@ export function createEngineClient({ url, token }: EngineConnection) {
   return {
     engine: createClient(EngineService, transport),
     events: createClient(EventService, transport),
+    projects: createClient(ProjectService, transport),
     terminals,
     async openTerminal(): Promise<WebSocket> {
       const { path, ticket } = await terminals.open({});
