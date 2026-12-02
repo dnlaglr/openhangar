@@ -31,11 +31,6 @@ func migrate(ctx context.Context, conn *sql.DB) error {
 	if version > len(files) {
 		return fmt.Errorf("database schema version %d is newer than this engine supports (%d)", version, len(files))
 	}
-	if version == 0 {
-		if _, err := conn.ExecContext(ctx, "PRAGMA auto_vacuum = INCREMENTAL"); err != nil {
-			return err
-		}
-	}
 
 	for i := version; i < len(files); i++ {
 		if err := apply(ctx, conn, files[i], i+1); err != nil {

@@ -165,7 +165,7 @@ type Event struct {
 	//	*Event_Hello
 	//	*Event_Upserted
 	//	*Event_Removed
-	//	*Event_Reset_
+	//	*Event_Resync
 	//	*Event_Heartbeat
 	Payload       isEvent_Payload `protobuf_oneof:"payload"`
 	unknownFields protoimpl.UnknownFields
@@ -250,10 +250,10 @@ func (x *Event) GetRemoved() *EntityRemoved {
 	return nil
 }
 
-func (x *Event) GetReset_() *Reset {
+func (x *Event) GetResync() *Resync {
 	if x != nil {
-		if x, ok := x.Payload.(*Event_Reset_); ok {
-			return x.Reset_
+		if x, ok := x.Payload.(*Event_Resync); ok {
+			return x.Resync
 		}
 	}
 	return nil
@@ -284,8 +284,8 @@ type Event_Removed struct {
 	Removed *EntityRemoved `protobuf:"bytes,12,opt,name=removed,proto3,oneof"`
 }
 
-type Event_Reset_ struct {
-	Reset_ *Reset `protobuf:"bytes,14,opt,name=reset,proto3,oneof"`
+type Event_Resync struct {
+	Resync *Resync `protobuf:"bytes,14,opt,name=resync,proto3,oneof"`
 }
 
 type Event_Heartbeat struct {
@@ -298,7 +298,7 @@ func (*Event_Upserted) isEvent_Payload() {}
 
 func (*Event_Removed) isEvent_Payload() {}
 
-func (*Event_Reset_) isEvent_Payload() {}
+func (*Event_Resync) isEvent_Payload() {}
 
 func (*Event_Heartbeat) isEvent_Payload() {}
 
@@ -508,26 +508,26 @@ func (x *EntityRemoved) GetId() string {
 	return ""
 }
 
-type Reset struct {
+type Resync struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *Reset) Reset() {
-	*x = Reset{}
+func (x *Resync) Reset() {
+	*x = Resync{}
 	mi := &file_hangar_v1_event_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *Reset) String() string {
+func (x *Resync) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*Reset) ProtoMessage() {}
+func (*Resync) ProtoMessage() {}
 
-func (x *Reset) ProtoReflect() protoreflect.Message {
+func (x *Resync) ProtoReflect() protoreflect.Message {
 	mi := &file_hangar_v1_event_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -539,8 +539,8 @@ func (x *Reset) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use Reset.ProtoReflect.Descriptor instead.
-func (*Reset) Descriptor() ([]byte, []int) {
+// Deprecated: Use Resync.ProtoReflect.Descriptor instead.
+func (*Resync) Descriptor() ([]byte, []int) {
 	return file_hangar_v1_event_proto_rawDescGZIP(), []int{7}
 }
 
@@ -552,15 +552,15 @@ const file_hangar_v1_event_proto_rawDesc = "" +
 	"\x10SubscribeRequest\x12\x16\n" +
 	"\x06cursor\x18\x01 \x01(\x03R\x06cursor\";\n" +
 	"\x11SubscribeResponse\x12&\n" +
-	"\x05event\x18\x01 \x01(\v2\x10.hangar.v1.EventR\x05event\"\xc9\x02\n" +
+	"\x05event\x18\x01 \x01(\v2\x10.hangar.v1.EventR\x05event\"\xcc\x02\n" +
 	"\x05Event\x12\x10\n" +
 	"\x03seq\x18\x01 \x01(\x03R\x03seq\x12*\n" +
 	"\x02at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x02at\x12(\n" +
 	"\x05hello\x18\n" +
 	" \x01(\v2\x10.hangar.v1.HelloH\x00R\x05hello\x127\n" +
 	"\bupserted\x18\v \x01(\v2\x19.hangar.v1.EntityUpsertedH\x00R\bupserted\x124\n" +
-	"\aremoved\x18\f \x01(\v2\x18.hangar.v1.EntityRemovedH\x00R\aremoved\x12(\n" +
-	"\x05reset\x18\x0e \x01(\v2\x10.hangar.v1.ResetH\x00R\x05reset\x124\n" +
+	"\aremoved\x18\f \x01(\v2\x18.hangar.v1.EntityRemovedH\x00R\aremoved\x12+\n" +
+	"\x06resync\x18\x0e \x01(\v2\x11.hangar.v1.ResyncH\x00R\x06resync\x124\n" +
 	"\theartbeat\x18\x0f \x01(\v2\x14.hangar.v1.HeartbeatH\x00R\theartbeatB\t\n" +
 	"\apayload\"K\n" +
 	"\x05Hello\x12'\n" +
@@ -572,8 +572,8 @@ const file_hangar_v1_event_proto_rawDesc = "" +
 	"\x06entity\"J\n" +
 	"\rEntityRemoved\x12)\n" +
 	"\x04kind\x18\x01 \x01(\x0e2\x15.hangar.v1.EntityKindR\x04kind\x12\x0e\n" +
-	"\x02id\x18\x02 \x01(\tR\x02id\"\a\n" +
-	"\x05Reset*B\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\"\b\n" +
+	"\x06Resync*B\n" +
 	"\n" +
 	"EntityKind\x12\x1b\n" +
 	"\x17ENTITY_KIND_UNSPECIFIED\x10\x00\x12\x17\n" +
@@ -607,7 +607,7 @@ var file_hangar_v1_event_proto_goTypes = []any{
 	(*Heartbeat)(nil),             // 5: hangar.v1.Heartbeat
 	(*EntityUpserted)(nil),        // 6: hangar.v1.EntityUpserted
 	(*EntityRemoved)(nil),         // 7: hangar.v1.EntityRemoved
-	(*Reset)(nil),                 // 8: hangar.v1.Reset
+	(*Resync)(nil),                // 8: hangar.v1.Resync
 	(*timestamppb.Timestamp)(nil), // 9: google.protobuf.Timestamp
 	(*Project)(nil),               // 10: hangar.v1.Project
 }
@@ -617,7 +617,7 @@ var file_hangar_v1_event_proto_depIdxs = []int32{
 	4,  // 2: hangar.v1.Event.hello:type_name -> hangar.v1.Hello
 	6,  // 3: hangar.v1.Event.upserted:type_name -> hangar.v1.EntityUpserted
 	7,  // 4: hangar.v1.Event.removed:type_name -> hangar.v1.EntityRemoved
-	8,  // 5: hangar.v1.Event.reset:type_name -> hangar.v1.Reset
+	8,  // 5: hangar.v1.Event.resync:type_name -> hangar.v1.Resync
 	5,  // 6: hangar.v1.Event.heartbeat:type_name -> hangar.v1.Heartbeat
 	10, // 7: hangar.v1.EntityUpserted.project:type_name -> hangar.v1.Project
 	0,  // 8: hangar.v1.EntityRemoved.kind:type_name -> hangar.v1.EntityKind
@@ -640,7 +640,7 @@ func file_hangar_v1_event_proto_init() {
 		(*Event_Hello)(nil),
 		(*Event_Upserted)(nil),
 		(*Event_Removed)(nil),
-		(*Event_Reset_)(nil),
+		(*Event_Resync)(nil),
 		(*Event_Heartbeat)(nil),
 	}
 	file_hangar_v1_event_proto_msgTypes[5].OneofWrappers = []any{

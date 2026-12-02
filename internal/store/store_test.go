@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"path/filepath"
+	"strconv"
 	"testing"
 
 	v1 "github.com/dnlaglr/openhangar/gen/go/hangar/v1"
@@ -58,7 +59,7 @@ func headSeq(t *testing.T, s *Store) int64 {
 func TestOpenMigratesEmpty(t *testing.T) {
 	s, path := openTemp(t)
 
-	if got, want := pragma(t, s, "user_version"), fmt.Sprint(latestVersion()); got != want {
+	if got, want := pragma(t, s, "user_version"), strconv.Itoa(latestVersion()); got != want {
 		t.Fatalf("user_version = %s, want %s", got, want)
 	}
 	if got := pragma(t, s, "auto_vacuum"); got != "2" {

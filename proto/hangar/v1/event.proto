@@ -24,7 +24,7 @@ message Event {
     Hello hello = 10;
     EntityUpserted upserted = 11;
     EntityRemoved removed = 12;
-    Reset reset = 14;
+    Resync resync = 14;
     Heartbeat heartbeat = 15;
   }
 }
@@ -52,4 +52,4 @@ message EntityRemoved {
   string id = 2;
 }
 
-message Reset {}
+message Resync {}

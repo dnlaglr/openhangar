@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file hangar/v1/event.proto.
  */
 export const file_hangar_v1_event: GenFile = /*@__PURE__*/
-  fileDesc("ChVoYW5nYXIvdjEvZXZlbnQucHJvdG8SCWhhbmdhci52MSIiChBTdWJzY3JpYmVSZXF1ZXN0Eg4KBmN1cnNvchgBIAEoAyI0ChFTdWJzY3JpYmVSZXNwb25zZRIfCgVldmVudBgBIAEoCzIQLmhhbmdhci52MS5FdmVudCKUAgoFRXZlbnQSCwoDc2VxGAEgASgDEiYKAmF0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIhCgVoZWxsbxgKIAEoCzIQLmhhbmdhci52MS5IZWxsb0gAEi0KCHVwc2VydGVkGAsgASgLMhkuaGFuZ2FyLnYxLkVudGl0eVVwc2VydGVkSAASKwoHcmVtb3ZlZBgMIAEoCzIYLmhhbmdhci52MS5FbnRpdHlSZW1vdmVkSAASIQoFcmVzZXQYDiABKAsyEC5oYW5nYXIudjEuUmVzZXRIABIpCgloZWFydGJlYXQYDyABKAsyFC5oYW5nYXIudjEuSGVhcnRiZWF0SABCCQoHcGF5bG9hZCIyCgVIZWxsbxIXCg9zdWJzY3JpcHRpb25faWQYASABKAkSEAoIaGVhZF9zZXEYAiABKAMiCwoJSGVhcnRiZWF0IkEKDkVudGl0eVVwc2VydGVkEiUKB3Byb2plY3QYASABKAsyEi5oYW5nYXIudjEuUHJvamVjdEgAQggKBmVudGl0eSJACg1FbnRpdHlSZW1vdmVkEiMKBGtpbmQYASABKA4yFS5oYW5nYXIudjEuRW50aXR5S2luZBIKCgJpZBgCIAEoCSIHCgVSZXNldCpCCgpFbnRpdHlLaW5kEhsKF0VOVElUWV9LSU5EX1VOU1BFQ0lGSUVEEAASFwoTRU5USVRZX0tJTkRfUFJPSkVDVBABMlgKDEV2ZW50U2VydmljZRJICglTdWJzY3JpYmUSGy5oYW5nYXIudjEuU3Vic2NyaWJlUmVxdWVzdBocLmhhbmdhci52MS5TdWJzY3JpYmVSZXNwb25zZTABQpkBCg1jb20uaGFuZ2FyLnYxQgpFdmVudFByb3RvUAFaN2dpdGh1Yi5jb20vZG5sYWdsci9vcGVuaGFuZ2FyL2dlbi9nby9oYW5nYXIvdjE7aGFuZ2FydjGiAgNIWFiqAglIYW5nYXIuVjHKAglIYW5nYXJcVjHiAhVIYW5nYXJcVjFcR1BCTWV0YWRhdGHqAgpIYW5nYXI6OlYxYgZwcm90bzM", [file_google_protobuf_timestamp, file_hangar_v1_project]);
+  fileDesc("ChVoYW5nYXIvdjEvZXZlbnQucHJvdG8SCWhhbmdhci52MSIiChBTdWJzY3JpYmVSZXF1ZXN0Eg4KBmN1cnNvchgBIAEoAyI0ChFTdWJzY3JpYmVSZXNwb25zZRIfCgVldmVudBgBIAEoCzIQLmhhbmdhci52MS5FdmVudCKWAgoFRXZlbnQSCwoDc2VxGAEgASgDEiYKAmF0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIhCgVoZWxsbxgKIAEoCzIQLmhhbmdhci52MS5IZWxsb0gAEi0KCHVwc2VydGVkGAsgASgLMhkuaGFuZ2FyLnYxLkVudGl0eVVwc2VydGVkSAASKwoHcmVtb3ZlZBgMIAEoCzIYLmhhbmdhci52MS5FbnRpdHlSZW1vdmVkSAASIwoGcmVzeW5jGA4gASgLMhEuaGFuZ2FyLnYxLlJlc3luY0gAEikKCWhlYXJ0YmVhdBgPIAEoCzIULmhhbmdhci52MS5IZWFydGJlYXRIAEIJCgdwYXlsb2FkIjIKBUhlbGxvEhcKD3N1YnNjcmlwdGlvbl9pZBgBIAEoCRIQCghoZWFkX3NlcRgCIAEoAyILCglIZWFydGJlYXQiQQoORW50aXR5VXBzZXJ0ZWQSJQoHcHJvamVjdBgBIAEoCzISLmhhbmdhci52MS5Qcm9qZWN0SABCCAoGZW50aXR5IkAKDUVudGl0eVJlbW92ZWQSIwoEa2luZBgBIAEoDjIVLmhhbmdhci52MS5FbnRpdHlLaW5kEgoKAmlkGAIgASgJIggKBlJlc3luYypCCgpFbnRpdHlLaW5kEhsKF0VOVElUWV9LSU5EX1VOU1BFQ0lGSUVEEAASFwoTRU5USVRZX0tJTkRfUFJPSkVDVBABMlgKDEV2ZW50U2VydmljZRJICglTdWJzY3JpYmUSGy5oYW5nYXIudjEuU3Vic2NyaWJlUmVxdWVzdBocLmhhbmdhci52MS5TdWJzY3JpYmVSZXNwb25zZTABQpkBCg1jb20uaGFuZ2FyLnYxQgpFdmVudFByb3RvUAFaN2dpdGh1Yi5jb20vZG5sYWdsci9vcGVuaGFuZ2FyL2dlbi9nby9oYW5nYXIvdjE7aGFuZ2FydjGiAgNIWFiqAglIYW5nYXIuVjHKAglIYW5nYXJcVjHiAhVIYW5nYXJcVjFcR1BCTWV0YWRhdGHqAgpIYW5nYXI6OlYxYgZwcm90bzM", [file_google_protobuf_timestamp, file_hangar_v1_project]);
 
 /**
  * @generated from message hangar.v1.SubscribeRequest
@@ -87,10 +87,10 @@ export type Event = Message<"hangar.v1.Event"> & {
     case: "removed";
   } | {
     /**
-     * @generated from field: hangar.v1.Reset reset = 14;
+     * @generated from field: hangar.v1.Resync resync = 14;
      */
-    value: Reset;
-    case: "reset";
+    value: Resync;
+    case: "resync";
   } | {
     /**
      * @generated from field: hangar.v1.Heartbeat heartbeat = 15;
@@ -188,16 +188,16 @@ export const EntityRemovedSchema: GenMessage<EntityRemoved> = /*@__PURE__*/
   messageDesc(file_hangar_v1_event, 6);
 
 /**
- * @generated from message hangar.v1.Reset
+ * @generated from message hangar.v1.Resync
  */
-export type Reset = Message<"hangar.v1.Reset"> & {
+export type Resync = Message<"hangar.v1.Resync"> & {
 };
 
 /**
- * Describes the message hangar.v1.Reset.
- * Use `create(ResetSchema)` to create a new message.
+ * Describes the message hangar.v1.Resync.
+ * Use `create(ResyncSchema)` to create a new message.
  */
-export const ResetSchema: GenMessage<Reset> = /*@__PURE__*/
+export const ResyncSchema: GenMessage<Resync> = /*@__PURE__*/
   messageDesc(file_hangar_v1_event, 7);
 
 /**

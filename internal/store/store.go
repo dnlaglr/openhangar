@@ -7,11 +7,15 @@ import (
 	"fmt"
 	"net/url"
 	"path/filepath"
+	"strings"
+	"sync"
 	"time"
 
 	"github.com/google/uuid"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
+
+	// Registers the "sqlite" database/sql driver.
 	_ "modernc.org/sqlite"
 
 	v1 "github.com/dnlaglr/openhangar/gen/go/hangar/v1"
@@ -29,6 +33,8 @@ type Store struct {
 	q         *db.Queries
 	read      *db.Queries
 	machineID string
+	writeMu   sync.Mutex
+	bus       bus
 }
 
 type Tx struct {
@@ -61,11 +67,16 @@ func Open(ctx context.Context, path string) (*Store, error) {
 
 func openDB(path string, extra ...string) (*sql.DB, error) {
 	q := url.Values{}
-	for _, p := range append([]string{"journal_mode(WAL)", "synchronous(NORMAL)", "foreign_keys(1)", "busy_timeout(5000)"}, extra...) {
+	for _, p := range append([]string{"auto_vacuum(INCREMENTAL)", "journal_mode(WAL)", "synchronous(NORMAL)", "foreign_keys(1)", "busy_timeout(5000)"}, extra...) {
 		q.Add("_pragma", p)
 	}
 
-	u := url.URL{Scheme: "file", Path: filepath.ToSlash(path), RawQuery: q.Encode()}
+	p := filepath.ToSlash(path)
+	if !strings.HasPrefix(p, "/") {
+		p = "/" + p
+	}
+
+	u := url.URL{Scheme: "file", Path: p, RawQuery: q.Encode()}
 
 	return sql.Open("sqlite", u.String())
 }
@@ -107,6 +118,9 @@ func NewID() string {
 }
 
 func (s *Store) Write(ctx context.Context, fn func(*Tx) error) error {
+	s.writeMu.Lock()
+	defer s.writeMu.Unlock()
+
 	sqlTx, err := s.writer.BeginTx(ctx, nil)
 	if err != nil {
 		return err
@@ -118,7 +132,13 @@ func (s *Store) Write(ctx context.Context, fn func(*Tx) error) error {
 		return err
 	}
 
-	return sqlTx.Commit()
+	if err := sqlTx.Commit(); err != nil {
+		return err
+	}
+
+	s.bus.publish(tx.events)
+
+	return nil
 }
 
 func (t *Tx) Upserted(kind v1.EntityKind, id string, e *v1.EntityUpserted) error {

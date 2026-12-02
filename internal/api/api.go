@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"crypto/rand"
 	"net/http"
 	"os"
 	"runtime"
@@ -14,6 +13,7 @@ import (
 	v1 "github.com/dnlaglr/openhangar/gen/go/hangar/v1"
 	"github.com/dnlaglr/openhangar/gen/go/hangar/v1/hangarv1connect"
 	"github.com/dnlaglr/openhangar/internal/pty"
+	"github.com/dnlaglr/openhangar/internal/store"
 )
 
 type Config struct {
@@ -24,6 +24,7 @@ type Config struct {
 	APIVersion   int32
 	Heartbeat    time.Duration
 	Terminals    *pty.Service
+	Store        *store.Store
 }
 
 type server struct {
@@ -57,31 +58,6 @@ func (s *server) GetInfo(context.Context, *connect.Request[v1.GetInfoRequest]) (
 		Os:         runtime.GOOS,
 		Arch:       runtime.GOARCH,
 	}), nil
-}
-
-func (s *server) Subscribe(ctx context.Context, _ *connect.Request[v1.SubscribeRequest], stream *connect.ServerStream[v1.SubscribeResponse]) error {
-	send := func(e *v1.Event) error {
-		e.At = timestamppb.Now()
-
-		return stream.Send(&v1.SubscribeResponse{Event: e})
-	}
-
-	if err := send(&v1.Event{Payload: &v1.Event_Hello{Hello: &v1.Hello{SubscriptionId: rand.Text()}}}); err != nil {
-		return err
-	}
-
-	tick := time.NewTicker(s.cfg.Heartbeat)
-	defer tick.Stop()
-	for {
-		select {
-		case <-ctx.Done():
-			return nil
-		case <-tick.C:
-			if err := send(&v1.Event{Payload: &v1.Event_Heartbeat{Heartbeat: &v1.Heartbeat{}}}); err != nil {
-				return err
-			}
-		}
-	}
 }
 
 func (s *server) Open(context.Context, *connect.Request[v1.OpenRequest]) (*connect.Response[v1.OpenResponse], error) {
