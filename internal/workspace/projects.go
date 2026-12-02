@@ -19,9 +19,10 @@ import (
 )
 
 var (
-	ErrNotRepo         = git.ErrNotRepo
-	ErrProjectExists   = errors.New("repository is already a project")
-	ErrProjectNotFound = errors.New("project not found")
+	ErrNotRepo              = git.ErrNotRepo
+	ErrProjectExists        = errors.New("repository is already a project")
+	ErrProjectNotFound      = errors.New("project not found")
+	ErrProjectHasWorkspaces = errors.New("project has active workspaces")
 )
 
 type Projects struct {
@@ -85,7 +86,15 @@ func (p *Projects) Remove(ctx context.Context, id string) error {
 	now := time.Now().UnixMilli()
 
 	return p.st.Write(ctx, func(tx *store.Tx) error {
-		_, err := tx.SoftDeleteProject(ctx, db.SoftDeleteProjectParams{
+		active, err := tx.CountActiveWorkspaces(ctx, id)
+		if err != nil {
+			return err
+		}
+		if active > 0 {
+			return fmt.Errorf("%w: %s", ErrProjectHasWorkspaces, id)
+		}
+
+		_, err = tx.SoftDeleteProject(ctx, db.SoftDeleteProjectParams{
 			DeletedAt: sql.NullInt64{Int64: now, Valid: true},
 			UpdatedAt: now,
 			ID:        id,
