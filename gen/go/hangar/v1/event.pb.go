@@ -27,6 +27,7 @@ type EntityKind int32
 const (
 	EntityKind_ENTITY_KIND_UNSPECIFIED EntityKind = 0
 	EntityKind_ENTITY_KIND_PROJECT     EntityKind = 1
+	EntityKind_ENTITY_KIND_WORKSPACE   EntityKind = 2
 )
 
 // Enum value maps for EntityKind.
@@ -34,10 +35,12 @@ var (
 	EntityKind_name = map[int32]string{
 		0: "ENTITY_KIND_UNSPECIFIED",
 		1: "ENTITY_KIND_PROJECT",
+		2: "ENTITY_KIND_WORKSPACE",
 	}
 	EntityKind_value = map[string]int32{
 		"ENTITY_KIND_UNSPECIFIED": 0,
 		"ENTITY_KIND_PROJECT":     1,
+		"ENTITY_KIND_WORKSPACE":   2,
 	}
 )
 
@@ -395,6 +398,7 @@ type EntityUpserted struct {
 	// Types that are valid to be assigned to Entity:
 	//
 	//	*EntityUpserted_Project
+	//	*EntityUpserted_Workspace
 	Entity        isEntityUpserted_Entity `protobuf_oneof:"entity"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -446,6 +450,15 @@ func (x *EntityUpserted) GetProject() *Project {
 	return nil
 }
 
+func (x *EntityUpserted) GetWorkspace() *Workspace {
+	if x != nil {
+		if x, ok := x.Entity.(*EntityUpserted_Workspace); ok {
+			return x.Workspace
+		}
+	}
+	return nil
+}
+
 type isEntityUpserted_Entity interface {
 	isEntityUpserted_Entity()
 }
@@ -454,7 +467,13 @@ type EntityUpserted_Project struct {
 	Project *Project `protobuf:"bytes,1,opt,name=project,proto3,oneof"`
 }
 
+type EntityUpserted_Workspace struct {
+	Workspace *Workspace `protobuf:"bytes,2,opt,name=workspace,proto3,oneof"`
+}
+
 func (*EntityUpserted_Project) isEntityUpserted_Entity() {}
+
+func (*EntityUpserted_Workspace) isEntityUpserted_Entity() {}
 
 type EntityRemoved struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -548,7 +567,7 @@ var File_hangar_v1_event_proto protoreflect.FileDescriptor
 
 const file_hangar_v1_event_proto_rawDesc = "" +
 	"\n" +
-	"\x15hangar/v1/event.proto\x12\thangar.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x17hangar/v1/project.proto\"*\n" +
+	"\x15hangar/v1/event.proto\x12\thangar.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x17hangar/v1/project.proto\x1a\x19hangar/v1/workspace.proto\"*\n" +
 	"\x10SubscribeRequest\x12\x16\n" +
 	"\x06cursor\x18\x01 \x01(\x03R\x06cursor\";\n" +
 	"\x11SubscribeResponse\x12&\n" +
@@ -566,18 +585,20 @@ const file_hangar_v1_event_proto_rawDesc = "" +
 	"\x05Hello\x12'\n" +
 	"\x0fsubscription_id\x18\x01 \x01(\tR\x0esubscriptionId\x12\x19\n" +
 	"\bhead_seq\x18\x02 \x01(\x03R\aheadSeq\"\v\n" +
-	"\tHeartbeat\"J\n" +
+	"\tHeartbeat\"\x80\x01\n" +
 	"\x0eEntityUpserted\x12.\n" +
-	"\aproject\x18\x01 \x01(\v2\x12.hangar.v1.ProjectH\x00R\aprojectB\b\n" +
+	"\aproject\x18\x01 \x01(\v2\x12.hangar.v1.ProjectH\x00R\aproject\x124\n" +
+	"\tworkspace\x18\x02 \x01(\v2\x14.hangar.v1.WorkspaceH\x00R\tworkspaceB\b\n" +
 	"\x06entity\"J\n" +
 	"\rEntityRemoved\x12)\n" +
 	"\x04kind\x18\x01 \x01(\x0e2\x15.hangar.v1.EntityKindR\x04kind\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\"\b\n" +
-	"\x06Resync*B\n" +
+	"\x06Resync*]\n" +
 	"\n" +
 	"EntityKind\x12\x1b\n" +
 	"\x17ENTITY_KIND_UNSPECIFIED\x10\x00\x12\x17\n" +
-	"\x13ENTITY_KIND_PROJECT\x10\x012X\n" +
+	"\x13ENTITY_KIND_PROJECT\x10\x01\x12\x19\n" +
+	"\x15ENTITY_KIND_WORKSPACE\x10\x022X\n" +
 	"\fEventService\x12H\n" +
 	"\tSubscribe\x12\x1b.hangar.v1.SubscribeRequest\x1a\x1c.hangar.v1.SubscribeResponse0\x01B\x99\x01\n" +
 	"\rcom.hangar.v1B\n" +
@@ -610,6 +631,7 @@ var file_hangar_v1_event_proto_goTypes = []any{
 	(*Resync)(nil),                // 8: hangar.v1.Resync
 	(*timestamppb.Timestamp)(nil), // 9: google.protobuf.Timestamp
 	(*Project)(nil),               // 10: hangar.v1.Project
+	(*Workspace)(nil),             // 11: hangar.v1.Workspace
 }
 var file_hangar_v1_event_proto_depIdxs = []int32{
 	3,  // 0: hangar.v1.SubscribeResponse.event:type_name -> hangar.v1.Event
@@ -620,14 +642,15 @@ var file_hangar_v1_event_proto_depIdxs = []int32{
 	8,  // 5: hangar.v1.Event.resync:type_name -> hangar.v1.Resync
 	5,  // 6: hangar.v1.Event.heartbeat:type_name -> hangar.v1.Heartbeat
 	10, // 7: hangar.v1.EntityUpserted.project:type_name -> hangar.v1.Project
-	0,  // 8: hangar.v1.EntityRemoved.kind:type_name -> hangar.v1.EntityKind
-	1,  // 9: hangar.v1.EventService.Subscribe:input_type -> hangar.v1.SubscribeRequest
-	2,  // 10: hangar.v1.EventService.Subscribe:output_type -> hangar.v1.SubscribeResponse
-	10, // [10:11] is the sub-list for method output_type
-	9,  // [9:10] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	11, // 8: hangar.v1.EntityUpserted.workspace:type_name -> hangar.v1.Workspace
+	0,  // 9: hangar.v1.EntityRemoved.kind:type_name -> hangar.v1.EntityKind
+	1,  // 10: hangar.v1.EventService.Subscribe:input_type -> hangar.v1.SubscribeRequest
+	2,  // 11: hangar.v1.EventService.Subscribe:output_type -> hangar.v1.SubscribeResponse
+	11, // [11:12] is the sub-list for method output_type
+	10, // [10:11] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_hangar_v1_event_proto_init() }
@@ -636,6 +659,7 @@ func file_hangar_v1_event_proto_init() {
 		return
 	}
 	file_hangar_v1_project_proto_init()
+	file_hangar_v1_workspace_proto_init()
 	file_hangar_v1_event_proto_msgTypes[2].OneofWrappers = []any{
 		(*Event_Hello)(nil),
 		(*Event_Upserted)(nil),
@@ -645,6 +669,7 @@ func file_hangar_v1_event_proto_init() {
 	}
 	file_hangar_v1_event_proto_msgTypes[5].OneofWrappers = []any{
 		(*EntityUpserted_Project)(nil),
+		(*EntityUpserted_Workspace)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{

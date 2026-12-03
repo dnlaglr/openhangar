@@ -10,6 +10,22 @@ import (
 	"database/sql"
 )
 
+const countOlderActiveProjectsNamed = `-- name: CountOlderActiveProjectsNamed :one
+SELECT COUNT(*) FROM projects WHERE name = ? AND id < ? AND deleted_at IS NULL
+`
+
+type CountOlderActiveProjectsNamedParams struct {
+	Name string
+	ID   string
+}
+
+func (q *Queries) CountOlderActiveProjectsNamed(ctx context.Context, arg CountOlderActiveProjectsNamedParams) (int64, error) {
+	row := q.db.QueryRowContext(ctx, countOlderActiveProjectsNamed, arg.Name, arg.ID)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const getProject = `-- name: GetProject :one
 SELECT id, name, path, origin_machine_id, version, created_at, updated_at, deleted_at FROM projects WHERE id = ?
 `

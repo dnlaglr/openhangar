@@ -4,6 +4,7 @@ package hangar.v1;
 
 import "google/protobuf/timestamp.proto";
 import "hangar/v1/project.proto";
+import "hangar/v1/workspace.proto";
 
 service EventService {
   rpc Subscribe(SubscribeRequest) returns (stream SubscribeResponse);
@@ -39,11 +40,13 @@ message Heartbeat {}
 enum EntityKind {
   ENTITY_KIND_UNSPECIFIED = 0;
   ENTITY_KIND_PROJECT = 1;
+  ENTITY_KIND_WORKSPACE = 2;
 }
 
 message EntityUpserted {
   oneof entity {
     Project project = 1;
+    Workspace workspace = 2;
   }
 }
 

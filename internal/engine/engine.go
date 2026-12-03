@@ -23,9 +23,10 @@ const APIVersion = 1
 var Version = "dev"
 
 type Config struct {
-	DataDir      string
-	AllowOrigins []string
-	Heartbeat    time.Duration
+	DataDir       string
+	WorkspaceRoot string
+	AllowOrigins  []string
+	Heartbeat     time.Duration
 }
 
 func Run(ctx context.Context, cfg Config) error {
@@ -40,6 +41,12 @@ func Run(ctx context.Context, cfg Config) error {
 		return err
 	}
 	defer st.Close()
+
+	workspaces := workspace.NewWorkspaces(ctx, st, cfg.WorkspaceRoot)
+	defer workspaces.Close()
+	if err := workspaces.Recover(ctx); err != nil {
+		return err
+	}
 
 	ln, err := (&net.ListenConfig{}).Listen(ctx, "tcp", "127.0.0.1:0")
 	if err != nil {
@@ -59,6 +66,7 @@ func Run(ctx context.Context, cfg Config) error {
 			Terminals:    pty.NewService(),
 			Store:        st,
 			Projects:     workspace.NewProjects(st),
+			Workspaces:   workspaces,
 		}),
 		ReadHeaderTimeout: 10 * time.Second,
 		BaseContext:       func(net.Listener) context.Context { return ctx },

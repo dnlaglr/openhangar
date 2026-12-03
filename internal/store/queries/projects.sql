@@ -14,3 +14,6 @@ UPDATE projects
 SET deleted_at = ?, updated_at = ?, version = version + 1
 WHERE id = ? AND deleted_at IS NULL
 RETURNING *;
+
+-- name: CountOlderActiveProjectsNamed :one
+SELECT COUNT(*) FROM projects WHERE name = ? AND id < ? AND deleted_at IS NULL;

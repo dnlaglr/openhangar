@@ -47,9 +47,15 @@ func runEngine(args []string) error {
 		return err
 	}
 
+	workspaceRoot, err := engine.DefaultWorkspaceRoot()
+	if err != nil {
+		return err
+	}
+
 	cfg := engine.Config{}
 	fs := flag.NewFlagSet("engine", flag.ExitOnError)
 	fs.StringVar(&cfg.DataDir, "data-dir", dataDir, "directory for engine state")
+	fs.StringVar(&cfg.WorkspaceRoot, "workspace-root", workspaceRoot, "directory for workspace worktrees")
 	fs.Func("allow-origin", "extra allowed browser origin (repeatable)", func(s string) error {
 		cfg.AllowOrigins = append(cfg.AllowOrigins, s)
 		return nil

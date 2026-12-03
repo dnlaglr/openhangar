@@ -36,3 +36,12 @@ func DefaultDataDir() (string, error) {
 		return filepath.Join(home, ".local", "share", "hangar"), nil
 	}
 }
+
+func DefaultWorkspaceRoot() (string, error) {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return "", err
+	}
+
+	return filepath.Join(home, "hangar", "ws"), nil
+}

@@ -1,10 +1,16 @@
 import {
+  Code,
+  ConnectError,
   createEngineClient,
   createEntityStore,
   type EngineClient,
   type EntityState,
   type GetInfoResponse,
+  type Project,
+  selectEntities,
   syncEvents,
+  type Workspace,
+  WorkspaceStatus,
 } from "@openhangar/sdk";
 import { type FormEvent, type ReactNode, useEffect, useMemo, useState } from "react";
 import { type StoreApi, useStore } from "zustand";
@@ -90,8 +96,8 @@ function EngineInfo({ client }: { client: EngineClient }) {
 
 function Projects({ client, store }: { client: EngineClient; store: StoreApi<EntityState> }) {
   const synced = useStore(store, (s) => s.synced);
-  const entities = useStore(store, (s) => s.entities.project);
-  const projects = useMemo(() => Object.values(entities ?? {}).sort((a, b) => a.id.localeCompare(b.id)), [entities]);
+  const entities = useStore(store, (s) => selectEntities(s, "project"));
+  const projects = useMemo(() => Object.values(entities).sort(byId), [entities]);
   const [path, setPath] = useState("");
   const [error, setError] = useState<string>();
 
@@ -132,19 +138,22 @@ function Projects({ client, store }: { client: EngineClient; store: StoreApi<Ent
       {synced ? (
         <ul aria-label="Projects" className="grid gap-1">
           {projects.map((p) => (
-            <li key={p.id} className="flex items-center justify-between gap-2">
-              <span>
-                <span className="font-medium">{p.name}</span>{" "}
-                <span className="font-mono text-xs text-zinc-500">{p.path}</span>
-              </span>
-              <button
-                type="button"
-                aria-label={`Remove ${p.name}`}
-                onClick={() => remove(p.id)}
-                className="rounded border border-zinc-300 px-2 py-0.5"
-              >
-                Remove
-              </button>
+            <li key={p.id} aria-label={p.name} className="grid gap-1">
+              <div className="flex items-center justify-between gap-2">
+                <span>
+                  <span className="font-medium">{p.name}</span>{" "}
+                  <span className="font-mono text-xs text-zinc-500">{p.path}</span>
+                </span>
+                <button
+                  type="button"
+                  aria-label={`Remove ${p.name}`}
+                  onClick={() => remove(p.id)}
+                  className="rounded border border-zinc-300 px-2 py-0.5"
+                >
+                  Remove
+                </button>
+              </div>
+              <Workspaces client={client} store={store} project={p} />
             </li>
           ))}
         </ul>
@@ -153,6 +162,87 @@ function Projects({ client, store }: { client: EngineClient; store: StoreApi<Ent
       )}
     </Section>
   );
+}
+
+function Workspaces({
+  client,
+  store,
+  project,
+}: {
+  client: EngineClient;
+  store: StoreApi<EntityState>;
+  project: Project;
+}) {
+  const entities = useStore(store, (s) => selectEntities(s, "workspace"));
+  const workspaces = useMemo(
+    () =>
+      Object.values(entities)
+        .filter((w) => w.projectId === project.id)
+        .sort(byId),
+    [entities, project.id],
+  );
+  const [error, setError] = useState<string>();
+
+  function create() {
+    setError(undefined);
+    client.workspaces.createWorkspace({ projectId: project.id }).catch((err: unknown) => setError(errorMessage(err)));
+  }
+
+  async function archive(ws: Workspace) {
+    setError(undefined);
+    try {
+      await client.workspaces.archiveWorkspace({ id: ws.id });
+    } catch (err) {
+      if (ConnectError.from(err).code !== Code.FailedPrecondition) return setError(errorMessage(err));
+      if (!window.confirm(`Discard uncommitted changes in ${ws.name}?`)) return;
+      await client.workspaces
+        .archiveWorkspace({ id: ws.id, force: true })
+        .catch((err: unknown) => setError(errorMessage(err)));
+    }
+  }
+
+  return (
+    <div className="grid gap-1 pl-4">
+      <ul aria-label={`Workspaces of ${project.name}`} className="grid gap-1">
+        {workspaces.map((w) => (
+          <li key={w.id} aria-label={w.name} className="flex items-center justify-between gap-2">
+            <span>
+              <span className="font-medium">{w.name}</span>{" "}
+              <span className="text-zinc-500">{WorkspaceStatus[w.status]?.toLowerCase()}</span>{" "}
+              <code className="text-xs text-zinc-500">{w.path}</code>
+              {w.error && <span className="block text-red-800 text-xs">{w.error}</span>}
+            </span>
+            <button
+              type="button"
+              aria-label={`Archive ${w.name}`}
+              disabled={w.status === WorkspaceStatus.CREATING}
+              onClick={() => void archive(w)}
+              className="rounded border border-zinc-300 px-2 py-0.5 disabled:opacity-40"
+            >
+              Archive
+            </button>
+          </li>
+        ))}
+      </ul>
+      <button
+        type="button"
+        aria-label={`New workspace in ${project.name}`}
+        onClick={create}
+        className="justify-self-start rounded border border-zinc-300 px-2 py-0.5"
+      >
+        New workspace
+      </button>
+      {error && (
+        <p role="alert" className="rounded border border-red-300 bg-red-50 p-2 text-red-800">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function byId(a: { id: string }, b: { id: string }): number {
+  return a.id.localeCompare(b.id);
 }
 
 function errorMessage(err: unknown): string {

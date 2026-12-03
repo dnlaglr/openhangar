@@ -7,7 +7,6 @@ import (
 	"connectrpc.com/connect"
 
 	v1 "github.com/dnlaglr/openhangar/gen/go/hangar/v1"
-	"github.com/dnlaglr/openhangar/internal/workspace"
 )
 
 func (s *server) AddProject(ctx context.Context, req *connect.Request[v1.AddProjectRequest]) (*connect.Response[v1.AddProjectResponse], error) {
@@ -17,7 +16,7 @@ func (s *server) AddProject(ctx context.Context, req *connect.Request[v1.AddProj
 
 	p, err := s.cfg.Projects.Add(ctx, req.Msg.GetPath())
 	if err != nil {
-		return nil, projectError(err)
+		return nil, domainError(err)
 	}
 
 	return connect.NewResponse(&v1.AddProjectResponse{Project: p}), nil
@@ -38,21 +37,8 @@ func (s *server) RemoveProject(ctx context.Context, req *connect.Request[v1.Remo
 	}
 
 	if err := s.cfg.Projects.Remove(ctx, req.Msg.GetId()); err != nil {
-		return nil, projectError(err)
+		return nil, domainError(err)
 	}
 
 	return connect.NewResponse(&v1.RemoveProjectResponse{}), nil
-}
-
-func projectError(err error) error {
-	switch {
-	case errors.Is(err, workspace.ErrNotRepo):
-		return connect.NewError(connect.CodeInvalidArgument, err)
-	case errors.Is(err, workspace.ErrProjectExists):
-		return connect.NewError(connect.CodeAlreadyExists, err)
-	case errors.Is(err, workspace.ErrProjectNotFound):
-		return connect.NewError(connect.CodeNotFound, err)
-	default:
-		return err
-	}
 }

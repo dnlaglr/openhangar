@@ -3,6 +3,8 @@ import { EntityKind, type EntityUpserted, type Event } from "./gen/hangar/v1/eve
 import type { EngineClient } from "./index";
 
 export type Entity = NonNullable<EntityUpserted["entity"]["value"]>;
+export type EntityCase = NonNullable<EntityUpserted["entity"]["case"]>;
+export type EntityOf<K extends EntityCase> = Extract<EntityUpserted["entity"], { case: K }>["value"];
 
 export interface EntityState {
   cursor: bigint;
@@ -15,6 +17,12 @@ export const initialState: EntityState = { cursor: 0n, headSeq: 0n, synced: fals
 
 export function kindKey(name: string): string {
   return name.replaceAll("_", "").toLowerCase();
+}
+
+const noEntities: Record<string, Entity> = Object.freeze({});
+
+export function selectEntities<K extends EntityCase>(state: EntityState, kind: K): Record<string, EntityOf<K>> {
+  return (state.entities[kindKey(kind)] ?? noEntities) as Record<string, EntityOf<K>>;
 }
 
 export function reduce(state: EntityState, event: Event): EntityState {

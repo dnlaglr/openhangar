@@ -8,13 +8,15 @@ import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 import type { Project } from "./project_pb";
 import { file_hangar_v1_project } from "./project_pb";
+import type { Workspace } from "./workspace_pb";
+import { file_hangar_v1_workspace } from "./workspace_pb";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file hangar/v1/event.proto.
  */
 export const file_hangar_v1_event: GenFile = /*@__PURE__*/
-  fileDesc("ChVoYW5nYXIvdjEvZXZlbnQucHJvdG8SCWhhbmdhci52MSIiChBTdWJzY3JpYmVSZXF1ZXN0Eg4KBmN1cnNvchgBIAEoAyI0ChFTdWJzY3JpYmVSZXNwb25zZRIfCgVldmVudBgBIAEoCzIQLmhhbmdhci52MS5FdmVudCKWAgoFRXZlbnQSCwoDc2VxGAEgASgDEiYKAmF0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIhCgVoZWxsbxgKIAEoCzIQLmhhbmdhci52MS5IZWxsb0gAEi0KCHVwc2VydGVkGAsgASgLMhkuaGFuZ2FyLnYxLkVudGl0eVVwc2VydGVkSAASKwoHcmVtb3ZlZBgMIAEoCzIYLmhhbmdhci52MS5FbnRpdHlSZW1vdmVkSAASIwoGcmVzeW5jGA4gASgLMhEuaGFuZ2FyLnYxLlJlc3luY0gAEikKCWhlYXJ0YmVhdBgPIAEoCzIULmhhbmdhci52MS5IZWFydGJlYXRIAEIJCgdwYXlsb2FkIjIKBUhlbGxvEhcKD3N1YnNjcmlwdGlvbl9pZBgBIAEoCRIQCghoZWFkX3NlcRgCIAEoAyILCglIZWFydGJlYXQiQQoORW50aXR5VXBzZXJ0ZWQSJQoHcHJvamVjdBgBIAEoCzISLmhhbmdhci52MS5Qcm9qZWN0SABCCAoGZW50aXR5IkAKDUVudGl0eVJlbW92ZWQSIwoEa2luZBgBIAEoDjIVLmhhbmdhci52MS5FbnRpdHlLaW5kEgoKAmlkGAIgASgJIggKBlJlc3luYypCCgpFbnRpdHlLaW5kEhsKF0VOVElUWV9LSU5EX1VOU1BFQ0lGSUVEEAASFwoTRU5USVRZX0tJTkRfUFJPSkVDVBABMlgKDEV2ZW50U2VydmljZRJICglTdWJzY3JpYmUSGy5oYW5nYXIudjEuU3Vic2NyaWJlUmVxdWVzdBocLmhhbmdhci52MS5TdWJzY3JpYmVSZXNwb25zZTABQpkBCg1jb20uaGFuZ2FyLnYxQgpFdmVudFByb3RvUAFaN2dpdGh1Yi5jb20vZG5sYWdsci9vcGVuaGFuZ2FyL2dlbi9nby9oYW5nYXIvdjE7aGFuZ2FydjGiAgNIWFiqAglIYW5nYXIuVjHKAglIYW5nYXJcVjHiAhVIYW5nYXJcVjFcR1BCTWV0YWRhdGHqAgpIYW5nYXI6OlYxYgZwcm90bzM", [file_google_protobuf_timestamp, file_hangar_v1_project]);
+  fileDesc("ChVoYW5nYXIvdjEvZXZlbnQucHJvdG8SCWhhbmdhci52MSIiChBTdWJzY3JpYmVSZXF1ZXN0Eg4KBmN1cnNvchgBIAEoAyI0ChFTdWJzY3JpYmVSZXNwb25zZRIfCgVldmVudBgBIAEoCzIQLmhhbmdhci52MS5FdmVudCKWAgoFRXZlbnQSCwoDc2VxGAEgASgDEiYKAmF0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIhCgVoZWxsbxgKIAEoCzIQLmhhbmdhci52MS5IZWxsb0gAEi0KCHVwc2VydGVkGAsgASgLMhkuaGFuZ2FyLnYxLkVudGl0eVVwc2VydGVkSAASKwoHcmVtb3ZlZBgMIAEoCzIYLmhhbmdhci52MS5FbnRpdHlSZW1vdmVkSAASIwoGcmVzeW5jGA4gASgLMhEuaGFuZ2FyLnYxLlJlc3luY0gAEikKCWhlYXJ0YmVhdBgPIAEoCzIULmhhbmdhci52MS5IZWFydGJlYXRIAEIJCgdwYXlsb2FkIjIKBUhlbGxvEhcKD3N1YnNjcmlwdGlvbl9pZBgBIAEoCRIQCghoZWFkX3NlcRgCIAEoAyILCglIZWFydGJlYXQibAoORW50aXR5VXBzZXJ0ZWQSJQoHcHJvamVjdBgBIAEoCzISLmhhbmdhci52MS5Qcm9qZWN0SAASKQoJd29ya3NwYWNlGAIgASgLMhQuaGFuZ2FyLnYxLldvcmtzcGFjZUgAQggKBmVudGl0eSJACg1FbnRpdHlSZW1vdmVkEiMKBGtpbmQYASABKA4yFS5oYW5nYXIudjEuRW50aXR5S2luZBIKCgJpZBgCIAEoCSIICgZSZXN5bmMqXQoKRW50aXR5S2luZBIbChdFTlRJVFlfS0lORF9VTlNQRUNJRklFRBAAEhcKE0VOVElUWV9LSU5EX1BST0pFQ1QQARIZChVFTlRJVFlfS0lORF9XT1JLU1BBQ0UQAjJYCgxFdmVudFNlcnZpY2USSAoJU3Vic2NyaWJlEhsuaGFuZ2FyLnYxLlN1YnNjcmliZVJlcXVlc3QaHC5oYW5nYXIudjEuU3Vic2NyaWJlUmVzcG9uc2UwAUKZAQoNY29tLmhhbmdhci52MUIKRXZlbnRQcm90b1ABWjdnaXRodWIuY29tL2RubGFnbHIvb3Blbmhhbmdhci9nZW4vZ28vaGFuZ2FyL3YxO2hhbmdhcnYxogIDSFhYqgIJSGFuZ2FyLlYxygIJSGFuZ2FyXFYx4gIVSGFuZ2FyXFYxXEdQQk1ldGFkYXRh6gIKSGFuZ2FyOjpWMWIGcHJvdG8z", [file_google_protobuf_timestamp, file_hangar_v1_project, file_hangar_v1_workspace]);
 
 /**
  * @generated from message hangar.v1.SubscribeRequest
@@ -155,6 +157,12 @@ export type EntityUpserted = Message<"hangar.v1.EntityUpserted"> & {
      */
     value: Project;
     case: "project";
+  } | {
+    /**
+     * @generated from field: hangar.v1.Workspace workspace = 2;
+     */
+    value: Workspace;
+    case: "workspace";
   } | { case: undefined; value?: undefined };
 };
 
@@ -213,6 +221,11 @@ export enum EntityKind {
    * @generated from enum value: ENTITY_KIND_PROJECT = 1;
    */
   PROJECT = 1,
+
+  /**
+   * @generated from enum value: ENTITY_KIND_WORKSPACE = 2;
+   */
+  WORKSPACE = 2,
 }
 
 /**

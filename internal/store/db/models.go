@@ -32,3 +32,20 @@ type Project struct {
 	UpdatedAt       int64
 	DeletedAt       sql.NullInt64
 }
+
+type Workspace struct {
+	ID              string
+	ProjectID       string
+	Name            string
+	Slug            string
+	Branch          string
+	BaseBranch      string
+	Path            string
+	Status          int64
+	Error           string
+	OriginMachineID string
+	Version         int64
+	CreatedAt       int64
+	UpdatedAt       int64
+	DeletedAt       sql.NullInt64
+}
